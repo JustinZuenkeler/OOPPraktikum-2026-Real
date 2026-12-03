@@ -1,4 +1,4 @@
-package gui;
+package gui.guiMoebelhaueser;
 
 import business.*;
 import javafx.event.ActionEvent;

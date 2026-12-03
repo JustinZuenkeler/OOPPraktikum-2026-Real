@@ -1,4 +1,4 @@
-package gui;
+package gui.guiMoebelhaueser;
 
 //import java.io.BufferedReader;
 //import java.io.FileReader;
@@ -6,15 +6,19 @@ import java.io.IOException;
 
 import business.*;
 import javafx.stage.Stage;
+import ownUtil.ObserverVonZuenkeler;
 
-public class MoebelhausControl {
+public class MoebelhausControl implements ObserverVonZuenkeler{
 	private MoebelhausModel moebelModel;
 	private MoebelhausView moebelView;
 		
 	 
 	public MoebelhausControl(Stage primaryStage){
-		this.moebelModel = new MoebelhausModel();
+		//this.moebelModel = new MoebelhausModel();
+		this.moebelModel = moebelModel.getInstance();
 		this.moebelView = new MoebelhausView(primaryStage, this, moebelModel);
+		
+		this.moebelModel.addObserverVonZuenkeler(this);
 	}
 	
 	
@@ -71,6 +75,13 @@ public class MoebelhausControl {
 			moebelView.zeigeFehlermeldungsfensterAn(
 				"Unbekannter Fehler beim Lesen!");
 		}
+	}
+
+
+	@Override
+	public void updateVonZuenkeler() {
+		zeigeMoebelstueckAn();
+		
 	}
 	
 }

@@ -1,4 +1,4 @@
-package gui;
+package gui.guiMoebelhaueser;
    
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
