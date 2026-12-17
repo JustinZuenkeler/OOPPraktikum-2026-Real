@@ -71,15 +71,18 @@ private MoebelhausModel moebelModel;
     }
    
     public void zeigeMoebelAn(){
-    		if(moebelModel.getMoebelstueck() != null){
-    			txtAnzeigeMoebel.setText(
-    				moebelModel.getMoebelstueck()
- 				.gibMoebelstueckZurueck(' '));
+		String help = "";
+		
+    	for (int i = 0; i<moebelModel.moebelstuecke.size();i++) {
+    		help = help + moebelModel.getMoebelstuecke().get(i).gibMoebelstueckZurueck(' ');
+    		if(moebelModel.getMoebelstuecke().get(i) != null){
+    			txtAnzeigeMoebel.setText(help);
     		}
     		else{
     			zeigeInformationsfensterAn(
  				"Bisher wurde kein Moebelstück aufgenommen!");
     		}
+    	}
     }	
    
     private void zeigeInformationsfensterAn(String meldung){

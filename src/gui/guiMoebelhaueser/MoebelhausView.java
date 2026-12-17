@@ -127,7 +127,7 @@ public class MoebelhausView {
   	    this.mnDatei.getItems().add(mnItmCsvExport);
  	    pane.getChildren().add(mnbrMenuLeiste);
    }
-	
+
 	private void initListener() {
 	    btnEingabe.setOnAction(new EventHandler<ActionEvent>() {
             @Override
@@ -155,12 +155,14 @@ public class MoebelhausView {
 		     	zeigeInformationsfensterAn("Txt importiert");
 		    }
     	});
+	    mnItmCsvExport.setOnAction(e -> moebelControl.schreibeMoebelstueckeInCsvDatei());
+	    /*
 	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 			public void handle(ActionEvent e) {
 				moebelControl.schreibeMoebelstueckeInCsvDatei();
 			}	
-	    });
+	    });*/
     }
 	
 	void zeigeInformationsfensterAn(String meldung){

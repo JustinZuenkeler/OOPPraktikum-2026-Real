@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import fileCreatorsZuenkeler.*;
@@ -14,7 +15,10 @@ public class MoebelhausModel implements ObservableVonZuenkeler{
 
 	private static MoebelhausModel moebelhausModel;
 
-	public Moebelstueck moebelstueck;
+	//public Moebelstueck moebelstueck;
+	
+	public ArrayList<Moebelstueck> moebelstuecke = new ArrayList<>();
+	
 	
 	private MoebelhausModel() {
 	}
@@ -33,7 +37,9 @@ public class MoebelhausModel implements ObservableVonZuenkeler{
 	public void schreibeMoebelstueckeInCsvDatei() throws IOException {
 			BufferedWriter aus 
 				= new BufferedWriter(new FileWriter("MoebelstueckeAusgabe.csv", true));
-			aus.write(moebelstueck.gibMoebelstueckZurueck(';'));
+			for (int i = 0; i<moebelstuecke.size();i++) {
+				aus.write(moebelstuecke.get(i).gibMoebelstueckZurueck(';'));
+			}
 			aus.close();
 
 	}
@@ -53,11 +59,11 @@ public class MoebelhausModel implements ObservableVonZuenkeler{
 			ReaderProductZuenkeler reader = readerCreator.factoryMethod(typ);
 			String[] zeile = reader.leseAusDatei();
 
-			moebelstueck = new Moebelstueck(zeile[0], 
+			addMoebelstueck(new Moebelstueck(zeile[0], 
 	  				zeile[1], 
 	  				zeile[2], 
 	  				Float.parseFloat(zeile[3]), 
-	  				zeile[4].split("_"));
+	  				zeile[4].split("_")));
 
 			reader.schliesseDatei();
 			
@@ -69,9 +75,9 @@ public class MoebelhausModel implements ObservableVonZuenkeler{
 		
 	}
 
-	public Moebelstueck getMoebelstueck() {
+	public ArrayList<Moebelstueck> getMoebelstuecke() {
 		// TODO Auto-generated method stub
-		return this.moebelstueck;
+		return this.moebelstuecke;
 	}
 
 	@Override
@@ -92,5 +98,18 @@ public class MoebelhausModel implements ObservableVonZuenkeler{
 			observer.updateVonZuenkeler();
 		}
 	}
+	
+	public void addMoebelstueck(Moebelstueck moebelstueck) {
+		this.moebelstuecke.add(moebelstueck);
+	}
 }
+
+
+/*
+ * Testfall BO-OR-345, Ford, Fokus, 60, 20261130_20261203, 20261204_20261212
+ * 
+ * 
+ * 
+ * 
+ */
 

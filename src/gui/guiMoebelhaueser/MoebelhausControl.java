@@ -24,12 +24,12 @@ public class MoebelhausControl implements ObserverVonZuenkeler{
 	
 		public void nehmeMoebelstueckAuf(){
 	    	try{ 
-	    		moebelModel.moebelstueck = new Moebelstueck(
+	    		moebelModel.addMoebelstueck(new Moebelstueck(
 	    			moebelView.txtName.getText(), 
 	   	            moebelView.txtWohnraum.getText(),
 	   	            moebelView.txtStil.getText(),
 	   	            Float.parseFloat(moebelView.txtPreis.getText()),
-	    		    moebelView.txtMaterialien.getText().split(";"));
+	    		    moebelView.txtMaterialien.getText().split(";")));
 	    		moebelView.zeigeInformationsfensterAn("Das Moebelstueck wurde aufgenommen!");
 	       	}
 	       	catch(Exception exc){
@@ -38,13 +38,16 @@ public class MoebelhausControl implements ObserverVonZuenkeler{
 	    }
 		
 	void zeigeMoebelstueckAn(){
-    	if(moebelModel.moebelstueck != null){
-    		moebelView.txtAnzeige.setText(
-    			moebelModel.moebelstueck.gibMoebelstueckZurueck(' '));
-    	}
-    	else{
-    		moebelView.zeigeInformationsfensterAn("Bisher wurde keine Moebelstueck aufgenommen!");
-    	}
+		String help = "";
+		for (int i = 0; i<moebelModel.moebelstuecke.size();i++) {
+			help = help + moebelModel.moebelstuecke.get(i).gibMoebelstueckZurueck(' ');
+	    	if(moebelModel.moebelstuecke.get(i) != null){
+	    		moebelView.txtAnzeige.setText(help);
+	    	}
+	    	else{
+	    		moebelView.zeigeInformationsfensterAn("Bisher wurde keine Moebelstueck aufgenommen!");
+	    	}
+		}
     }
 	public void schreibeMoebelstueckeInCsvDatei() {
 		try {

@@ -22,3 +22,12 @@ public class Main extends Application {
 	}
 }
 //Control
+
+/*
+Teststuff für Praktikum 4
+
+test Objekterzeugung und excemption
+
+
+
+*/
