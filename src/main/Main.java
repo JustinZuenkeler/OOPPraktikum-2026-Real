@@ -27,7 +27,7 @@ public class Main extends Application {
 Teststuff für Praktikum 4
 
 test Objekterzeugung und excemption
-
+Objekterzeugt, parameter überprüfen mti boolean supplier, exception überprüfen und wie man die wirft/erzeugt
 
 
 */
